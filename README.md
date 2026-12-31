@@ -1,15 +1,22 @@
+
 # DevToolkit
 
 Lightweight utilities for everyday developer workflows.
 
-DevToolkit is an open-source JavaScript utility library designed to simplify common programming tasks. It provides a collection of reusable functions for JSON processing, Base64 encoding, UUID generation, and timestamp conversion.
+DevToolkit is an open-source Node.js utility library designed to simplify common development tasks with small, reusable functions.
 
 ## Features
 
-- **JSON Utilities** – Format and validate JSON strings.
-- **Base64 Utilities** – Encode and decode Base64 strings.
-- **UUID Generator** – Generate unique UUIDs.
-- **Timestamp Converter** – Convert Unix timestamps into ISO 8601 date strings.
+- **JSON utilities:** Format and validate JSON data.
+- **Base64 utilities:** Encode and decode Base64 strings.
+- **UUID generation:** Generate unique UUIDs.
+- **Timestamp conversion:** Convert Unix timestamps into ISO 8601 dates.
+- **URL utilities:** Encode and decode URL components.
+- **Hash generation:** Generate SHA-256 and SHA-512 hashes.
+
+## Requirements
+
+- Node.js 18 or newer.
 
 ## Installation
 
@@ -20,73 +27,110 @@ git clone https://github.com/Bloempot98/devtoolkit.git
 cd devtoolkit
 ```
 
-Install dependencies (none required):
-
-```bash
-npm install
-```
-
 ## Usage
 
-Import the utilities into your JavaScript project:
+Import the utilities from the library:
 
-```javascript
+```js
 import {
   formatJSON,
   validateJSON,
   encodeBase64,
   decodeBase64,
   generateUUID,
-  convertTimestamp
+  convertTimestamp,
+  encodeURL,
+  decodeURL,
+  generateHash
 } from "./src/index.js";
 ```
 
-### Format JSON
+### JSON
 
-```javascript
-const result = formatJSON('{"hello":"world"}');
-console.log(result);
-```
+```js
+const formatted = formatJSON('{"name":"DevToolkit"}');
+console.log(formatted);
 
-### Validate JSON
-
-```javascript
-console.log(validateJSON('{"valid":true}'));
+console.log(validateJSON('{"name":"DevToolkit"}'));
 ```
 
 ### Base64
 
-```javascript
+```js
 const encoded = encodeBase64("Hello world");
+console.log(encoded);
+
 const decoded = decodeBase64(encoded);
+console.log(decoded);
 ```
 
-### Generate UUID
+### UUID
 
-```javascript
+```js
 console.log(generateUUID());
 ```
 
-### Convert timestamp
+### Timestamp
 
-```javascript
-console.log(convertTimestamp(0));
+```js
+console.log(convertTimestamp(1700000000, "seconds"));
 ```
 
-## Running Tests
+### URL
 
-Run the automated test suite:
+```js
+const encodedURL = encodeURL("Hello world!");
+console.log(encodedURL);
+
+console.log(decodeURL(encodedURL));
+```
+
+### Hash generation
+
+```js
+console.log(generateHash("Hello world!"));
+
+console.log(generateHash("Hello world!", "sha512"));
+```
+
+## Running tests
+
+Run the test suite with:
 
 ```bash
 npm test
 ```
 
+## Project structure
+
+```text
+devtoolkit/
+├── src/
+│   ├── index.js
+│   ├── json.js
+│   ├── base64.js
+│   ├── uuid.js
+│   ├── timestamp.js
+│   ├── url.js
+│   └── hash.js
+├── tests/
+│   └── utilities.test.js
+├── examples/
+│   └── basic-usage.js
+├── .github/
+│   ├── ISSUE_TEMPLATE/
+│   └── workflows/
+├── package.json
+├── README.md
+├── CONTRIBUTING.md
+├── CHANGELOG.md
+└── LICENSE
+```
+
 ## Contributing
 
-Contributions, suggestions, and bug reports are welcome.
-
-Please open an issue before submitting major changes.
+Contributions are welcome! Please read [CONTRIBUTING.md](CONTRIBUTING.md) before submitting a pull request.
 
 ## License
 
-This project is licensed under the MIT License.
+This project is licensed under the MIT License. See [LICENSE](LICENSE) for details.
