@@ -16,7 +16,7 @@ DevToolkit is an open-source JavaScript utility library designed to simplify com
 Clone the repository:
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/devtoolkit.git
+git clone https://github.com/Bloempot98/devtoolkit.git
 cd devtoolkit
 ```
 
