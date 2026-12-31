@@ -1,10 +1,16 @@
+
 {
   "name": "devtoolkit",
   "version": "1.0.0",
-  "description": "Lightweight utilities for everyday developer workflows",
+  "description": "Lightweight Node.js utilities for everyday developer workflows",
   "type": "module",
   "main": "./src/index.js",
   "exports": "./src/index.js",
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
   "scripts": {
     "test": "node --test"
   },
@@ -14,10 +20,22 @@
   "keywords": [
     "developer-tools",
     "utilities",
+    "nodejs",
     "json",
     "base64",
     "uuid",
-    "timestamp"
+    "timestamp",
+    "url",
+    "hash",
+    "environment"
   ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Bloempot98/devtoolkit.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Bloempot98/devtoolkit/issues"
+  },
+  "homepage": "https://github.com/Bloempot98/devtoolkit#readme",
   "license": "MIT"
 }
