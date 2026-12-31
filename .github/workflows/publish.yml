@@ -1,0 +1,43 @@
+name: Publish DevToolkit to npm
+
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: "Choose whether to publish the package"
+        required: true
+        type: choice
+        options:
+          - dry-run
+          - publish
+        default: dry-run
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+          registry-url: "https://registry.npmjs.org"
+          package-manager-cache: false
+
+      - name: Run tests
+        run: npm test
+
+      - name: Validate package
+        run: npm pack --dry-run
+
+      - name: Publish to npm
+        if: inputs.publish == 'publish'
+        run: npm publish --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
