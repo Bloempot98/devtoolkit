@@ -1,4 +1,7 @@
-export { formatJSON, validateJSON } from "./json.js";
-export { encodeBase64, decodeBase64 } from "./base64.js";
-export { generateUUID } from "./uuid.js";
-export { convertTimestamp } from "./timestamp.js";
+export function encodeBase64(input) {
+  return Buffer.from(input, "utf8").toString("base64");
+}
+
+export function decodeBase64(input) {
+  return Buffer.from(input, "base64").toString("utf8");
+}
