@@ -1,4 +1,9 @@
-export { formatJSON, validateJSON } from "./json.js";
-export { encodeBase64, decodeBase64 } from "./base64.js";
-export { generateUUID } from "./uuid.js";
-export { convertTimestamp } from "./timestamp.js";
+export function convertTimestamp(timestamp) {
+  const date = new Date(Number(timestamp));
+
+  if (!Number.isFinite(date.getTime())) {
+    throw new Error("Invalid timestamp");
+  }
+
+  return date.toISOString();
+}
