@@ -113,4 +113,27 @@ test("rejects non-string URL input", () => {
   assert.throws(() => decodeURL(123));
 });
 
+test("generates SHA-256 hashes", () => {
+  assert.equal(
+    generateHash("hello"),
+    "2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824"
+  );
+});
+
+test("generates SHA-512 hashes", () => {
+  const result = generateHash("hello", "sha512");
+
+  assert.equal(result.length, 128);
+  assert.match(result, /^[a-f0-9]{128}$/);
+});
+
+test("rejects unsupported hash algorithms", () => {
+  assert.throws(() => generateHash("hello", "md5"));
+});
+
+test("rejects non-string hash input", () => {
+  assert.throws(() => generateHash(123));
+});
+
+
 
