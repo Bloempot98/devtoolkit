@@ -1,0 +1,23 @@
+{
+  "name": "devtoolkit",
+  "version": "1.0.0",
+  "description": "Lightweight utilities for everyday developer workflows",
+  "type": "module",
+  "main": "./src/index.js",
+  "exports": "./src/index.js",
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "developer-tools",
+    "utilities",
+    "json",
+    "base64",
+    "uuid",
+    "timestamp"
+  ],
+  "license": "MIT"
+}
