@@ -21,5 +21,6 @@ jobs:
           node-version: 22
 
       - name: Run automated tests
-        run: |
-          npm test
+        run: npm test
+      - name: Run Usage Example
+        run: node examples/basic-usage.js
