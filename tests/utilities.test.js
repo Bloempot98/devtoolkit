@@ -9,7 +9,8 @@ import {
   generateUUID,
   convertTimestamp,
   encodeURL,
-  decodeURL
+  decodeURL,
+  generateHash
 } from "../src/index.js";
 
 test("formats valid JSON", () => {
