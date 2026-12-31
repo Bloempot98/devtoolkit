@@ -34,3 +34,6 @@ jobs:
 
       - name: Run Usage Example
         run: node examples/basic-usage.js
+        
+      - name: Validate npm package
+        run: npm pack --dry-run
