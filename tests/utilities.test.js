@@ -7,7 +7,9 @@ import {
   encodeBase64,
   decodeBase64,
   generateUUID,
-  convertTimestamp
+  convertTimestamp,
+  encodeURL,
+  decodeURL
 } from "../src/index.js";
 
 test("formats valid JSON", () => {
@@ -87,4 +89,28 @@ test("handles empty Base64 input", () => {
   assert.equal(encodeBase64(""), "");
   assert.equal(decodeBase64(""), "");
 });
+
+test("encodes URL strings", () => {
+  assert.equal(
+    encodeURL("hello world"),
+    "hello%20world"
+  );
+});
+
+test("decodes URL strings", () => {
+  assert.equal(
+    decodeURL("hello%20world"),
+    "hello world"
+  );
+});
+
+test("rejects invalid URL input", () => {
+  assert.throws(() => decodeURL("%ZZ"));
+});
+
+test("rejects non-string URL input", () => {
+  assert.throws(() => encodeURL(123));
+  assert.throws(() => decodeURL(123));
+});
+
 
