@@ -1,3 +1,4 @@
+
 name: DevToolkit Tests
 
 on:
@@ -8,19 +9,28 @@ on:
 
 jobs:
   test:
-    name: Run Tests
+    name: Node.js ${{ matrix.node-version }} Tests
     runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false
+      matrix:
+        node-version: [22, 24]
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
-          node-version: 22
+          node-version: ${{ matrix.node-version }}
 
-      - name: Run automated tests
+      - name: Install dependencies
+        run: npm install
+
+      - name: Run Tests
         run: npm test
+
       - name: Run Usage Example
         run: node examples/basic-usage.js
