@@ -48,6 +48,32 @@ test("rejects invalid timestamps", () => {
   assert.throws(() => convertTimestamp("invalid"));
 });
 
+test("converts Unix timestamps in seconds", () => {
+  assert.equal(
+    convertTimestamp(1700000000, "seconds"),
+    "2023-11-14T22:13:20.000Z"
+  );
+});
+
+test("converts Unix timestamps in milliseconds", () => {
+  assert.equal(
+    convertTimestamp(1700000000000, "milliseconds"),
+    "2023-11-14T22:13:20.000Z"
+  );
+});
+
+test("automatically detects timestamp units", () => {
+  assert.equal(
+    convertTimestamp(1700000000),
+    "2023-11-14T22:13:20.000Z"
+  );
+});
+
+test("rejects unsupported timestamp units", () => {
+  assert.throws(() => convertTimestamp(1700000000, "minutes"));
+});
+
+
 test("rejects invalid Base64 input", () => {
   assert.throws(() => decodeBase64("not valid!"));
 });
