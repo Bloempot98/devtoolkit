@@ -10,8 +10,10 @@ import {
   convertTimestamp,
   encodeURL,
   decodeURL,
-  generateHash
+  generateHash,
+  getEnvironmentInfo
 } from "../src/index.js";
+
 
 test("formats valid JSON", () => {
   const result = formatJSON('{"hello":"world"}');
@@ -136,5 +138,23 @@ test("rejects non-string hash input", () => {
   assert.throws(() => generateHash(123));
 });
 
+test("returns environment information", () => {
+  const info = getEnvironmentInfo();
 
+  assert.equal(typeof info.nodeVersion, "string");
+  assert.equal(typeof info.platform, "string");
+  assert.equal(typeof info.architecture, "string");
+});
 
+test("returns the current Node.js version", () => {
+  const info = getEnvironmentInfo();
+
+  assert.equal(info.nodeVersion, process.version);
+});
+
+test("returns the current platform and architecture", () => {
+  const info = getEnvironmentInfo();
+
+  assert.equal(info.platform, process.platform);
+  assert.equal(info.architecture, process.arch);
+});
