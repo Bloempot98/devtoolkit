@@ -1,7 +1,7 @@
 
 {
   "name": "devtoolkit",
-  "version": "1.0.0",
+  "version": "0.1.0",
   "description": "Lightweight Node.js utilities for everyday developer workflows",
   "type": "module",
   "main": "./src/index.js",
