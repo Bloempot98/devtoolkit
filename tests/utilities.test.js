@@ -47,3 +47,18 @@ test("converts timestamps to ISO dates", () => {
 test("rejects invalid timestamps", () => {
   assert.throws(() => convertTimestamp("invalid"));
 });
+
+test("rejects invalid Base64 input", () => {
+  assert.throws(() => decodeBase64("not valid!"));
+});
+
+test("rejects non-string Base64 input", () => {
+  assert.throws(() => encodeBase64(123));
+  assert.throws(() => decodeBase64(123));
+});
+
+test("handles empty Base64 input", () => {
+  assert.equal(encodeBase64(""), "");
+  assert.equal(decodeBase64(""), "");
+});
+
