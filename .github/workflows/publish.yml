@@ -38,6 +38,10 @@ jobs:
 
       - name: Validate package
         run: npm pack --dry-run
+        
+      - name: Check npm package version
+        run: npm view devtoolkit@0.1.0 version
+        continue-on-error: true
 
       - name: Stage package for npm publishing
         if: inputs.publish == 'publish'
