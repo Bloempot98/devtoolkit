@@ -13,6 +13,7 @@ DevToolkit is an open-source Node.js utility library designed to simplify common
 - **Timestamp conversion:** Convert Unix timestamps into ISO 8601 dates.
 - **URL utilities:** Encode and decode URL components.
 - **Hash generation:** Generate SHA-256 and SHA-512 hashes.
+- **Environment information:** Retrieve Node.js version, operating system and CPU architecture.
 
 ## Requirements
 
@@ -41,7 +42,8 @@ import {
   convertTimestamp,
   encodeURL,
   decodeURL,
-  generateHash
+  generateHash,
+  getEnvironmentInfo
 } from "./src/index.js";
 ```
 
@@ -60,8 +62,7 @@ console.log(validateJSON('{"name":"DevToolkit"}'));
 const encoded = encodeBase64("Hello world");
 console.log(encoded);
 
-const decoded = decodeBase64(encoded);
-console.log(decoded);
+console.log(decodeBase64(encoded));
 ```
 
 ### UUID
@@ -89,8 +90,13 @@ console.log(decodeURL(encodedURL));
 
 ```js
 console.log(generateHash("Hello world!"));
-
 console.log(generateHash("Hello world!", "sha512"));
+```
+
+### Environment information
+
+```js
+console.log(getEnvironmentInfo());
 ```
 
 ## Running tests
@@ -112,7 +118,8 @@ devtoolkit/
 │   ├── uuid.js
 │   ├── timestamp.js
 │   ├── url.js
-│   └── hash.js
+│   ├── hash.js
+│   └── environment.js
 ├── tests/
 │   └── utilities.test.js
 ├── examples/
