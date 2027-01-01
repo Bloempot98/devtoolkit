@@ -29,6 +29,9 @@ jobs:
           node-version: "24"
           registry-url: "https://registry.npmjs.org"
           package-manager-cache: false
+          
+      - name: Update npm
+        run: npm install --global npm@latest
 
       - name: Run tests
         run: npm test
