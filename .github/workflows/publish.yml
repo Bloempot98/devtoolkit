@@ -39,8 +39,8 @@ jobs:
       - name: Validate package
         run: npm pack --dry-run
 
-      - name: Stage package for npm publishing
+      - name: Publish to npm
         if: inputs.publish == 'publish'
-        run: npm stage publish --access public
+        run: npm publish --access public
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
